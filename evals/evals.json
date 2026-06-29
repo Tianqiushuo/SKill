@@ -1,0 +1,41 @@
+{
+  "skill_name": "xlsx-sheet-splitter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请把我上传的 workbook.xlsx 按 Sheet 拆分成多个独立 .xlsx 文件。源文件里有 Sheet1、Sheet2、Sheet3，每个导出文件必须和原子表数据一致，不允许改动、丢失或清洗数据。",
+      "expected_output": "Creates exactly three .xlsx files, one for each worksheet, plus a manifest showing validation passed for every export.",
+      "files": [],
+      "expectations": [
+        "The number of exported .xlsx files equals the number of source worksheets.",
+        "Each worksheet name appears in split_manifest.json.",
+        "Every export validation status is passed.",
+        "The original workbook is not modified."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "这个 Excel 里可能有隐藏 Sheet 和空 Sheet，也请全部拆出来。不要只导出可见 Sheet，导出的新表格数据必须和原文件对应子表一致。",
+      "expected_output": "Exports visible, hidden, and empty worksheets, and records each worksheet in the manifest with passed validation.",
+      "files": [],
+      "expectations": [
+        "Hidden worksheets are included unless the user explicitly excludes them.",
+        "Empty worksheets are exported rather than skipped.",
+        "Every export validation status is passed.",
+        "The manifest includes source_state for each worksheet."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "拆分这个 .xlsx 文件，每个 Sheet 单独保存。里面有公式、日期、文本编号和合并单元格，不能把公式或文本编号弄变。",
+      "expected_output": "Exports each worksheet while preserving formula strings, text values such as leading-zero IDs, dates, merged ranges, and passes validation.",
+      "files": [],
+      "expectations": [
+        "Formula cells remain formulas by default.",
+        "Text values including leading zeros remain unchanged.",
+        "Merged cell ranges match the source worksheet.",
+        "Every export validation status is passed."
+      ]
+    }
+  ]
+}
