@@ -1,0 +1,30 @@
+---
+description: Article cover skill — must run create_cover.py; never deliver raw AI posters
+alwaysApply: true
+---
+
+# Article cover — mandatory workflow
+
+When the user asks for an article cover (封面), you **must** follow this repo's skill. **Do not** return images produced only by GenerateImage, SVG/HTML templates, or design tools.
+
+## Required commands (in order) — see SKILL.md「交付工作流」
+
+1. `title.txt` — exactly 8 neutral characters, no competitor brands.
+2. `python scripts/create_cover.py --title-file title.txt --aspect-ratio 1.33:1`  
+   OR `--background ai-template.png` for text-free AI decoration only.
+3. `python scripts/audit_cover.py "<8字标题>.png" --title "<8字标题>"` — must exit 0 before delivery.
+
+If audit fails, **do not** send the image. Regenerate.
+
+## Forbidden deliverables
+
+- Posters with long titles, subtitles, or lines like `华为 · 新华三 · 信锐`
+- Images without the real `SUNDRAY` / `信锐技术` logo in the top-left
+- `.svg` or raw AI template files as the final answer
+- Skipping the Python scripts above
+
+## Success criteria
+
+- stdout contains `Verified: script-generated PNG`
+- sidecar `<8字标题>.cover-meta.json` exists next to the PNG
+- `audit_cover.py` exits 0

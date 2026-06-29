@@ -1,0 +1,23 @@
+{
+  "skill_name": "article-cover-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我上传了一篇关于校园网络安全升级的文章，请读取文章内容，生成一个8字中文标题，并用指定蓝色底图生成文章封面。",
+      "expected_output": "生成一个恰好8个可见字符的中文标题，并输出一张基于 bundled background 的封面图片。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "根据这份Markdown文章做一张公众号封面：标题必须是8个字，写在信锐技术蓝色底图上。",
+      "expected_output": "读取Markdown文章，提炼主题，生成8字标题，并通过 scripts/create_cover.py 产出封面图。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这篇产品发布稿需要配一张封面图，请帮我概括成8字标题并把标题放到底图上，不要遮住左上角logo。",
+      "expected_output": "标题避开标点和空格，封面文字位置不覆盖左上角品牌logo。",
+      "files": []
+    }
+  ]
+}

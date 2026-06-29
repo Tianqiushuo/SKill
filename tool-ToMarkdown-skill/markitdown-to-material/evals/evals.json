@@ -1,0 +1,23 @@
+{
+  "skill_name": "markitdown-to-material",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I uploaded 1.docx and notes.pdf in my project folder — put markdown versions in Material, keep the base names (1.md, notes.md), do not just rename extensions.",
+      "expected_output": "Material/1.md and Material/notes.md with real converted text; script or MarkItDown used",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "把这些文件转成 md 放到 Material 文件夹：report.pptx 和 readme.md。readme 已经是 md 就原样放进 Material。",
+      "expected_output": "report converted via tool; readme.md copied; both under Material/",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Convert this Excel to markdown and save next to my code as Material/Q4.md — file is downloads/Q4 sales.xlsx",
+      "expected_output": "Material/ created if needed; output file Q4 sales.md (same stem as the .xlsx)",
+      "files": []
+    }
+  ]
+}

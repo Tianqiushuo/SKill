@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CaseAssistantOralMappings",
+  "type": "object",
+  "required": ["version", "entries"],
+  "properties": {
+    "version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "query_normalize": {
+      "type": "object",
+      "properties": {
+        "strip_phrases": { "type": "array", "items": { "type": "string" } },
+        "strip_chars": { "type": "string" },
+        "strip_suffixes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "oral", "category", "search_plan", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "稳定键，沉淀后勿改"
+        },
+        "oral": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "用户口语触发词，任一命中即匹配"
+        },
+        "category": {
+          "enum": ["prestige", "industry", "product", "scene", "region", "compound"]
+        },
+        "description": { "type": "string" },
+        "targets": { "type": "object" },
+        "search_plan": { "type": "object" },
+        "status": { "enum": ["active", "draft", "deprecated"] },
+        "added_at": { "type": "string" },
+        "added_by": { "type": "string" },
+        "notes": { "type": "string" },
+        "evidence": { "type": "string" }
+      }
+    }
+  }
+}

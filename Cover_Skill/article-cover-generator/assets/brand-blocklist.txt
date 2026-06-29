@@ -1,0 +1,30 @@
+# Competitor / third-party brand terms blocked from cover titles and AI template text.
+# One term per line. Lines starting with # are ignored. Matching is case-insensitive.
+华为
+huawei
+华三
+h3c
+新华三
+思科
+cisco
+锐捷
+ruijie
+深信服
+sangfor
+奇安信
+qianxin
+天融信
+topsec
+绿盟
+nsfocus
+山石
+hillstone
+迈普
+maipu
+中兴
+zte
+fortinet
+飞塔
+paloalto
+juniper
+瞻博

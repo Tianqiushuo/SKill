@@ -1,0 +1,129 @@
+# 运营平台数据处理 Skill — 需求梳理
+
+本文档将「查我名下渠道」类对话，整理为可写入 `SKILL.md` 的三步接口流水线及待定事项。
+
+---
+
+## 一、目标与范围
+
+| 项 | 说明 |
+|----|------|
+| **Skill 做什么** | 串联 **登录取 Token** → **区域/行业名称解析为 ID** → **拉取渠道运营列表**，在对话中用 **Markdown 表格** 回复用户。 |
+| **典型用户说法** | 「查看我名下的渠道」及语义近似（我的渠道、我负责的销售渠道列表等）。 |
+| **对用户可见结果** | 渠道数据 **Markdown 表**；中间态 **Token / 原始 ID** 默认不向用户完整展示（排障除外）。 |
+| **尚未钉死** | 第三步 **响应 JSON 样例**、**表头列映射**、日期与分页默认策略（见第六节）。 |
+
+---
+
+## 二、端到端流程（实现顺序）
+
+**流水线**：`1 crmLogin` → `2 getCrmArea` + `2 getCrmTrade` → `3 GetChannelOperationList` → **Markdown 表格**
+
+| 顺序 | 接口/动作 | 输入要点 | 输出要点 |
+|------|-----------|----------|----------|
+| 1 | `crmLogin` | `employeeNo`、`sf_request_type=fetch` | `Data` → **Token** |
+| 2a | `getCrmArea` | `areaName`（模糊），URL UTF-8 编码 | `data[0].AreaID`（多条取第一条） |
+| 2b | `getCrmTrade` | `tradeName`（模糊），URL UTF-8 编码 | `data[0].TradeID`（多条取第一条） |
+| 3 | `GetChannelOperationList` | Header `logintoken`；Body 含 `AreaID`、`TradeID` 及时间/分页等 | 列表 → **Markdown 表** |
+
+**触发描述（写入 Skill `description` 的草案）**：用户问本人名下/负责的销售渠道、渠道运营列表、按区域与行业查 CRM 渠道等；涉及工号登录、销售区域、行业、`GetChannelOperationList` 时优先启用本 Skill（定稿时再收紧措辞）。
+
+---
+
+## 三、接口契约汇总
+
+| 步骤 | 方法 | 地址（模板） | 认证 / 关键头 |
+|------|------|--------------|----------------|
+| 1 | GET（待最终确认） | `https://filebase-sundray.atrust.sangfor.com/sf/api/report/crmLogin?employeeNo={employeeNo}&sf_request_type=fetch` | 无（当前文档） |
+| 2a | GET（待确认） | `http://200.200.0.76/sd/index.php/api/agent/getCrmArea?areaName={areaName}` | 是否带 Token **待定** |
+| 2b | GET（待确认） | `http://200.200.0.76/sd/index.php/api/agent/getCrmTrade?tradeName={tradeName}` | 同上 |
+| 3 | **POST** | `http://crm.sundray.com/ApiCore/SalesChannel/GetChannelOperationList` | `logintoken: {Token}`，`Content-Type: application/json` |
+
+**JSON 字段风格**：第一步响应为 **`Code` / `Message` / `Data`（大写 C）**；第二、三步业务体多为 **`code` / `msg`**（小写）。实现时分支判断不要混用。
+
+**协议说明**：第一步为 HTTPS；第二、三步示例为 HTTP，生产若改为 HTTPS 或经网关，以**环境可达的实际基址**为准。
+
+---
+
+## 四、分步说明
+
+### 4.1 第一步：获取 Token（`crmLogin`）
+
+- **语义**：查「我名下渠道」前需确认身份 → 用工号换取会话 Token。
+- **工号来源**：须由用户说明、配置或上下文提供；**勿在文档或 Skill 中写死真实工号**（示例可用占位 `{employeeNo}`）。
+- **成功**：`Code === 0` 且 `Data` 非空 → `Token = Data`。
+- **失败**：`Code !== 0` 或无 `Data` → 中止后续调用，向用户传达 `Message` 或 HTTP 错误（话术细化见待定项）。
+- **交接**：Token 供第三步 Header `logintoken` 使用；勿在无关日志中打印完整 Token。
+
+### 4.2 第二步：销售区域 + 行业（`getCrmArea` / `getCrmTrade`）
+
+- **语义**：把自然语言或配置里的**区域名、行业名**转成 **`AreaID`、`TradeID`**，供第三步筛选。
+- **公共规则**：后端默认**模糊匹配**；`data` 多条时 **默认取 `data[0]`**；成功 `code === 0`；`count === 0` 或 `data` 空 → 提示换关键词或中止（业务定）。
+- **区域示例**：`areaName=北京` 若返回「北京区」「北京办」两条 → 取第一条 → `AreaID=101`，`AreaName=北京区`。
+- **行业示例**：`tradeName=其他` 若返回多条 → 取第一条；你提供的样例中第一条为「其他门店」`TradeID=2030`。**若后端排序变化，「仅第一条」可能与「必须其他门店」不一致**，需与后端约定或改为按 `TradeName` 精确匹配（见待定项）。
+- **解析注意**：历史粘贴里曾出现多余 `]` `}`，以**单层 `data` 数组**为准解析。
+
+### 4.3 第三步：渠道运营列表（`GetChannelOperationList`）
+
+- **语义**：整合 Token、`AreaID`、`TradeID` 拉取列表，**主交付物为 Markdown 表格**。
+- **请求体（与示例对齐，本 Skill 强相关字段）**：
+
+| 字段 | 说明 |
+|------|------|
+| `AreaID` / `TradeID` | **必须填入第二步结果**（字符串，如 `"101"`、`"2030"`）。 |
+| `Year`、`BeginDate`、`EndDate` | 查询区间；默认值策略见第六节。 |
+| `ChannelName`、`Source`、`CityName`、`ChannelManager`、`ChannelRelation`、`ChannelLevel` 等 | 未筛选时多为 `""`，与后端「不限」语义对齐。 |
+| `HasOpportunity`、`HasPerformance`、`HasAiLead`、`HasVisit`、`HasTrain`、`FocusOn` | 示例空串，与接口文档一致即可。 |
+| `ReturnChaOpen` | 示例 `"1"`，按平台约定保留。 |
+| `PageIndex`、`PageSize` | 示例 `1` / `20`；总条数大于页大小时的策略见第六节。 |
+
+- **执行要点**：前置步骤任一失败则不调用本接口；成功后从响应解析**列表数组**（路径与字段名待样例）；生成表时对 `|`、换行做转义；0 条时简短说明并建议调整条件；表前可用 1～2 句说明筛选条件，**不输出完整 Token**。
+
+---
+
+## 五、安全与合规
+
+- **Token**：短期凭证；避免写入无关文件、非必要不在对话中全文复述。
+- **工号**：个人标识；示例与日志注意脱敏。
+- **内网 URL**：`200.200.0.76` 等仅在可达环境调用；对外文档注意是否涉密。
+
+---
+
+## 六、待定事项（合并清单）
+
+**第一步**
+
+- [ ] HTTP 方法是否确为 GET；是否需额外 Header。
+- [ ] `employeeNo` 稳定来源（每次用户输入 / SSO / 配置）。
+- [ ] Token 有效期、同会话内是否复用、过期是否自动重登。
+- [ ] `Code` 非 0 的错误码表与前端话术。
+
+**第二步**
+
+- [ ] `getCrmArea` / `getCrmTrade` 是否需携带第一步 Token（第三步 CRM **已确认**仅需本机 `logintoken`，与第二步独立）。
+- [ ] `areaName`、`tradeName` 用户未提供时的默认值。
+- [ ] 「多条取第一条」是否与产品完全一致；行业是否必须锁定「其他门店」。
+- [ ] 内网 HTTP 使用范围与合规要求。
+
+**第三步**
+
+- [ ] **响应 JSON 完整示例**（列表路径、总条数、分页字段）。
+- [ ] **Markdown 表头与接口字段映射**（展示列子集）。
+- [ ] **日期默认值**（如当年年初～今日 / 用户口述区间 / 上一自然月等）。
+- [ ] **分页策略**（自动翻页合并、仅首页+提示总数等）。
+- [ ] Token 失效、无权限等典型错误结构与提示话术。
+
+**文档与工程化**
+
+- [ ] 补充响应样例后，可增加 2～3 条评测 Prompt，并按 skill-creator 做迭代（可选）。
+
+---
+
+## 七、后续迭代
+
+- 拿到 `GetChannelOperationList` 响应样例后：固化表格列、更新第六节勾选、可将本节改为「验收标准」。
+- 第二步若确认**不需要** Token：在第六节勾选并删除相关表述。
+
+---
+
+*若接口基址或字段变更，请同步改第三节与第四节。*

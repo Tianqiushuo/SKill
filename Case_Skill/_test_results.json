@@ -1,0 +1,423 @@
+[
+  {
+    "query": "一流高校案例",
+    "mapping_id": "prestige_top_university",
+    "auxiliary": {
+      "provinces": [],
+      "industry": [
+        "高教"
+      ],
+      "query_append": []
+    },
+    "requests_count": 4,
+    "first_request": {
+      "query": "双一流",
+      "query_active": true,
+      "type": "standard",
+      "filters": {
+        "provinces": [],
+        "cities": [],
+        "industry": [
+          "高教"
+        ],
+        "product": [],
+        "scale": [],
+        "scale_min": null,
+        "scale_max": null,
+        "customer_name": ""
+      },
+      "sort": "综合排序",
+      "page": 1,
+      "page_size": 10
+    },
+    "total": 15,
+    "before_post_filter": 15,
+    "per_request": [
+      {
+        "request": {
+          "query": "双一流",
+          "query_active": true,
+          "type": "standard",
+          "filters": {
+            "provinces": [],
+            "cities": [],
+            "industry": [
+              "高教"
+            ],
+            "product": [],
+            "scale": [],
+            "scale_min": null,
+            "scale_max": null,
+            "customer_name": ""
+          },
+          "sort": "综合排序",
+          "page": 1,
+          "page_size": 10
+        },
+        "total_before_filter": 6,
+        "items_fetched": 6
+      },
+      {
+        "request": {
+          "query": "985",
+          "query_active": true,
+          "type": "standard",
+          "filters": {
+            "provinces": [],
+            "cities": [],
+            "industry": [
+              "高教"
+            ],
+            "product": [],
+            "scale": [],
+            "scale_min": null,
+            "scale_max": null,
+            "customer_name": ""
+          },
+          "sort": "综合排序",
+          "page": 1,
+          "page_size": 10
+        },
+        "total_before_filter": 5,
+        "items_fetched": 5
+      },
+      {
+        "request": {
+          "query": "211",
+          "query_active": true,
+          "type": "standard",
+          "filters": {
+            "provinces": [],
+            "cities": [],
+            "industry": [
+              "高教"
+            ],
+            "product": [],
+            "scale": [],
+            "scale_min": null,
+            "scale_max": null,
+            "customer_name": ""
+          },
+          "sort": "综合排序",
+          "page": 1,
+          "page_size": 10
+        },
+        "total_before_filter": 4,
+        "items_fetched": 4
+      },
+      {
+        "request": {
+          "query": "一流",
+          "query_active": true,
+          "type": "standard",
+          "filters": {
+            "provinces": [],
+            "cities": [],
+            "industry": [
+              "高教"
+            ],
+            "product": [],
+            "scale": [],
+            "scale_min": null,
+            "scale_max": null,
+            "customer_name": ""
+          },
+          "sort": "综合排序",
+          "page": 1,
+          "page_size": 10
+        },
+        "total_before_filter": 11,
+        "items_fetched": 10
+      }
+    ],
+    "items": [
+      {
+        "id": 142,
+        "name": "吉林警察学院",
+        "fame": "省属重点",
+        "industry": "高教 / 双一流高校",
+        "summary": "吉林警察学院,创建于1949年,2010年3月升格为本科院校,学院先后被授予全省高校优秀领导班子、省直机关创先争优先进基"
+      },
+      {
+        "id": 178,
+        "name": "哈尔滨工业大学",
+        "fame": "985",
+        "industry": "高教 / 双一流高校",
+        "summary": ""
+      },
+      {
+        "id": 253,
+        "name": "上海大学",
+        "fame": "211",
+        "industry": "高教 / 双一流高校",
+        "summary": "学校为了给学生提供更舒适的教学环境，提高教育水平，在三个校区共建设智慧教室50余间，对接后勤大平台进行统一管理，部分研讨"
+      },
+      {
+        "id": 353,
+        "name": "东南大学",
+        "fame": "985",
+        "industry": "高教 / 双一流高校",
+        "summary": "案例1：东南大学国家首批双一流（A类） 211工程、985重点高校 ### 应用场景：智慧教室 70多间教室+功能室智能"
+      },
+      {
+        "id": 700,
+        "name": "武汉科技大学",
+        "fame": "省属重点",
+        "industry": "高教 / 普通本科",
+        "summary": "武汉科技大学是湖北省人民政府和教育部共建的地方高水平大学，是湖北省“双一流”建设重点高校。"
+      },
+      {
+        "id": 973,
+        "name": "西南大学产业技术研究院",
+        "fame": "本科院校",
+        "industry": "高教 / 普通本科",
+        "summary": "西南大学 （重庆） 产业技术研究院西南大学（重庆）产业技术研究院是西南大学与北碚区人民政府共建技术创新与服务综合体，于2"
+      },
+      {
+        "id": 57,
+        "name": "安徽工业经济职业技术学院",
+        "fame": "未标注",
+        "industry": "高教 / 普通高职",
+        "summary": "新建教学楼智慧教室与能源管理"
+      },
+      {
+        "id": 287,
+        "name": "山东工业职业学院",
+        "fame": "省属重点",
+        "industry": "高教 / 中职",
+        "summary": "山东工业职业学院，-淄博。"
+      },
+      {
+        "id": 1186,
+        "name": "上海经济管理学校",
+        "fame": "未标注",
+        "industry": "高教 / 中职",
+        "summary": ""
+      },
+      {
+        "id": 304,
+        "name": "山东财经大学",
+        "fame": "本科院校",
+        "industry": "高教 / 普通本科",
+        "summary": "青岛市人民政府是山东省青岛市的国家行政管理机关，成立于1949年6月，为青岛市人民代表大会的执行机关，依法行使行政职权。"
+      }
+    ]
+  },
+  {
+    "query": "制造业合作案例",
+    "mapping_id": "industry_manufacturing",
+    "auxiliary": {
+      "provinces": [],
+      "industry": [
+        "制造业"
+      ],
+      "query_append": [
+        "合作"
+      ]
+    },
+    "requests_count": 1,
+    "first_request": {
+      "query": "合作",
+      "query_active": true,
+      "type": "standard",
+      "filters": {
+        "provinces": [],
+        "cities": [],
+        "industry": [
+          "制造业"
+        ],
+        "product": [],
+        "scale": [],
+        "scale_min": null,
+        "scale_max": null,
+        "customer_name": ""
+      },
+      "sort": "综合排序",
+      "page": 1,
+      "page_size": 10
+    },
+    "total": 8,
+    "before_post_filter": 8,
+    "per_request": [
+      {
+        "request": {
+          "query": "合作",
+          "query_active": true,
+          "type": "standard",
+          "filters": {
+            "provinces": [],
+            "cities": [],
+            "industry": [
+              "制造业"
+            ],
+            "product": [],
+            "scale": [],
+            "scale_min": null,
+            "scale_max": null,
+            "customer_name": ""
+          },
+          "sort": "综合排序",
+          "page": 1,
+          "page_size": 10
+        },
+        "total_before_filter": 8,
+        "items_fetched": 8
+      }
+    ],
+    "items": [
+      {
+        "id": 616,
+        "name": "宁波拓普集团股份有限公司",
+        "fame": "企事业单位",
+        "industry": "制造业 / 汽车制造",
+        "summary": "宁波拓普集团股份有限公司是在上海证券交易所上市的一家技术领先的汽车零部件企业（股票代码：601689），主要致力于汽车动"
+      },
+      {
+        "id": 667,
+        "name": "深圳市神牛摄影器材有限公司",
+        "fame": "高新技术",
+        "industry": "制造业 / 其它",
+        "summary": "深圳市神牛摄影器材有限公司是一家2007年创办的集摄影器材研发、生产制造、品牌运营及全球化销售于一体的高新技术企业。深圳"
+      },
+      {
+        "id": 693,
+        "name": "胜宏科技（惠州）股份有限公司",
+        "fame": "上市公司",
+        "industry": "制造业 / 其它",
+        "summary": "胜宏科技(惠州)股份有限公司,项目背景胜宏科技是全球PCB制造行业领先企业。随着数字化转型深入,其数据中心对动力环境稳定"
+      },
+      {
+        "id": 776,
+        "name": "泉州匹克总部大楼",
+        "fame": "中国驰名商标",
+        "industry": "制造业 / 其它",
+        "summary": "泉州匹克总部大楼作为集团全球运营核心,总建筑面积约6万平方米,涵盖标准办公层(7-30层)、商业配套(1-6层)、旗舰体"
+      },
+      {
+        "id": 966,
+        "name": "重庆小康工业集团股份有限公司",
+        "fame": "上市公司",
+        "industry": "制造业 / 其它",
+        "summary": "重庆小康工业集团股份有限公司，项目背景重庆小康工业集团股份有限公司是一家成立于1986年的混合所有制企业。现有员工超过1"
+      },
+      {
+        "id": 1092,
+        "name": "金川集团股份有限公司",
+        "fame": "世界500强",
+        "industry": "制造业 / 其它",
+        "summary": "金川集团股份有限公司用户简介金川集团股份有限公司是甘肃省人民政府控股的特大型采、选、冶、化、深加工联合企业，主要生产镍、"
+      },
+      {
+        "id": 1344,
+        "name": "宁波太平鸟时尚服饰股份有限公司",
+        "fame": "企事业单位",
+        "industry": "制造业 / 服装纺织",
+        "summary": "宁波太平鸟时尚服饰股份有限公司（股票代码：SH603877）是一家以顾客为中心，以“让每个人尽享时尚的乐趣”为使命的时尚"
+      },
+      {
+        "id": 1356,
+        "name": "深圳市科比特航空科技有限公司",
+        "fame": "未标注",
+        "industry": "制造业 / 装备仪器",
+        "summary": "深圳市科比特航空科技有限公司,项目背景深圳市科比特航空科技有限公司是一家2014年创办的集工业级无人机研发制造、行业解决"
+      }
+    ]
+  },
+  {
+    "query": "北京地区央国企合作案例",
+    "mapping_id": "prestige_central_soe",
+    "auxiliary": {
+      "provinces": [
+        "北京市"
+      ],
+      "industry": [],
+      "query_append": []
+    },
+    "requests_count": 1,
+    "first_request": {
+      "query": "",
+      "query_active": false,
+      "type": "standard",
+      "filters": {
+        "provinces": [
+          "北京市"
+        ],
+        "cities": [],
+        "industry": [],
+        "product": [],
+        "scale": [],
+        "scale_min": null,
+        "scale_max": null,
+        "customer_name": ""
+      },
+      "sort": "综合排序",
+      "page": 1,
+      "page_size": 10
+    },
+    "total": 5,
+    "before_post_filter": 10,
+    "per_request": [
+      {
+        "request": {
+          "query": "",
+          "query_active": false,
+          "type": "standard",
+          "filters": {
+            "provinces": [
+              "北京市"
+            ],
+            "cities": [],
+            "industry": [],
+            "product": [],
+            "scale": [],
+            "scale_min": null,
+            "scale_max": null,
+            "customer_name": ""
+          },
+          "sort": "综合排序",
+          "page": 1,
+          "page_size": 10
+        },
+        "total_before_filter": 16,
+        "items_fetched": 10
+      }
+    ],
+    "items": [
+      {
+        "id": 81,
+        "name": "新华人寿保险股份有限公司",
+        "fame": "世界500强",
+        "industry": "金融 / 农商行",
+        "summary": "新华人寿保险股份有限公司新华人寿保险股份有限公司（简称“新华保险”）成立于1996年9月，是一家全国性大型上市寿险公司、"
+      },
+      {
+        "id": 717,
+        "name": "国家能源集团",
+        "fame": "央企",
+        "industry": "商企 / 其他门店",
+        "summary": "国家能源投资集团有限责任公司，简称国家能源集团，由中国国电集团公司和神华集团有限责任公司两家世界500强企业合并重组而成"
+      },
+      {
+        "id": 1006,
+        "name": "国电科技环保集团有限责任公司",
+        "fame": "央企",
+        "industry": "商企 / 其他",
+        "summary": "国电科技环保集团有限公司（简称科环集团）成立于2004年11月26日，是由中国国电集团公司对其下属的高科技产业进行整合而"
+      },
+      {
+        "id": 1017,
+        "name": "中煤北京煤矿机械有限责任公司",
+        "fame": "央企",
+        "industry": "商企 / 其他",
+        "summary": "1.31 中煤北京煤矿机械有限责任公司中煤北京煤矿机械有限责任公司（简称北煤机公司），前身为北京煤矿机械厂，始建于195"
+      },
+      {
+        "id": 1034,
+        "name": "北京市首都公路发展集团有限公司",
+        "fame": "国企",
+        "industry": "商企 / 其他",
+        "summary": "链家地产是一家涉及资产管理服务、房产交易服务和房产金融服务为一体的综合性房地产服务商，业务覆盖租赁、新房、二手房、资产管"
+      }
+    ]
+  }
+]
