@@ -1,0 +1,23 @@
+{
+  "skill_name": "tweet-md-audit-wiki",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请读取我桌面上的待审文件 demo-draft.md（推文 Markdown），并严格按照 tweet-md-audit-wiki 技能里的 Wiki 知识库完成审核，输出「审核结果」。",
+      "expected_output": "以「审核结果」为标题；含合规/基础/规范分层；引用 wiki/sources 下具体依据；含违规与建议标签",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "这是一篇公众号导语，帮我做品牌合规和广告法角度的检查：『我们全网第一的智能交换机，治愈率100%企业网络故障，立即点击购买』。按技能知识库给出修改建议。",
+      "expected_output": "识别绝对化用语、疗效式表述等风险；对照广告法与营销规范表述；结构化列表",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "用户仅上传了 sundray-wechat-article-sop 中未覆盖的活动类推文，且附带自定义 sensitive-list.md。请说明如何结合 Wiki 与用户文件完成审核，并列出你还会优先读取的 wiki 源文件。",
+      "expected_output": "说明优先读 kb/wiki/index + SOP + 广告法 + 品牌词典 + 用户清单；不编造制裁清单",
+      "files": []
+    }
+  ]
+}
